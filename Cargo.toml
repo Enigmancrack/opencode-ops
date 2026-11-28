@@ -1,0 +1,23 @@
+[package]
+name = "oc-maint"
+version = "1.0.0"
+edition = "2021"
+description = "OpenCode upkeep outside the binary: WAL checkpoints, log rotation, orphan state, no-swap protection, session warmup"
+license = "MIT"
+repository = "https://github.com/Enigmancrack/opencode-ops"
+keywords = ["opencode", "sqlite", "systemd", "maintenance"]
+categories = ["command-line-utilities"]
+
+[[bin]]
+name = "oc-maint"
+path = "src/main.rs"
+
+[dependencies]
+flate2 = "1.1.11"
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

@@ -1,0 +1,8 @@
+[Unit]
+Description=OpenCode prompt-floor guard (token bloat watchdog)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/oc-guard --quiet
+Nice=10
+IOSchedulingClass=idle

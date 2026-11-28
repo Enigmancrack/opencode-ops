@@ -1,0 +1,10 @@
+[Unit]
+Description=Weekly OpenCode prompt-floor check
+
+[Timer]
+OnCalendar=weekly
+RandomizedDelaySec=3600
+Persistent=true
+
+[Install]
+WantedBy=timers.target
