@@ -1,0 +1,16 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --locked
+      - run: cargo build --release --locked
+      - run: bash -n install.sh && bash -n bin/oc-floor.sh && bash -n bin/oc-guard.sh
+      - run: python3 -m py_compile bin/oc-skill-trim.py
